@@ -7,6 +7,9 @@
 <meta name="description" content="Банный комплекс «Царские бани» в Нягани: четыре сауны, баня на дровах с беседкой, бассейном и мангалом, номера отдыха и бильярд. Круглосуточно. ул. Сибирская, 32/12.">
 <meta name="robots" content="noindex">
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="%23d6b27a" stroke-width="1.6" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/></svg>'>
+<meta name="theme-color" content="#131009">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,6 +56,12 @@ nav a:hover{color:var(--text)} nav a:hover::after{width:100%}
 .call .dot{width:7px;height:7px;border-radius:50%;background:#69c26b;box-shadow:0 0 0 0 rgba(105,194,107,.5);animation:pulse 2.2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(105,194,107,0)}100%{box-shadow:0 0 0 0 rgba(105,194,107,0)}}
 .burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;color:var(--gold);font-size:19px;padding:6px 12px;cursor:pointer}
+.inst{background:none;border:1px solid var(--line2);border-radius:10px;color:var(--gold);padding:8px 11px;cursor:pointer;transition:.25s;line-height:0}
+.inst:hover{background:rgba(214,178,122,.1)}
+.inst-card{margin-top:22px;border:1px dashed var(--line2);border-radius:12px;padding:20px 22px;background:rgba(214,178,122,.04);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.inst-card b{font-family:var(--serif);font-weight:400;font-size:16px;display:block;margin-bottom:3px}
+.inst-card .dsc{font-size:13px;color:var(--muted)}
+.ios-hint{font-size:13px;color:var(--gold-dim);width:100%}
 /* ---------- promo ribbon ---------- */
 .promo{display:none;background:linear-gradient(90deg,rgba(232,131,58,.16),rgba(232,131,58,.05));border-bottom:1px solid rgba(232,131,58,.25);padding:10px 0;font-size:14px}
 .promo b{color:var(--ember);font-weight:600}
@@ -216,6 +225,7 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
       <a href="#book">Контакты</a>
     </nav>
     <a class="call" href="tel:+79923535163"><span class="dot"></span>8 992 353-51-63</a>
+    <button class="inst" id="instTop" hidden aria-label="Установить как приложение" title="Установить как приложение"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11M7 9l5 5 5-5M4 20h16"/></svg></button>
     <button class="burger" id="burger" aria-label="Меню">☰</button>
   </div>
 </header>
@@ -265,10 +275,10 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
           </div>
           <p class="mini">До 5 гостей включено, каждый следующий — <b style="color:var(--gold)">+350 ₽</b>. Дети до 12 лет — бесплатно. Часы с 22:00 бронируйте заранее: разбирают на выходные.</p>
           <div class="tour-chips" style="margin-top:22px">
-            <a class="chip" href="https://cb-nyagan.ru/3d/s1/1_1.html" target="_blank" rel="noopener">3D · Сауна №1</a>
-            <a class="chip" href="https://cb-nyagan.ru/3d/s2/2_1.html" target="_blank" rel="noopener">3D · Сауна №2</a>
-            <a class="chip" href="https://cb-nyagan.ru/3d/s3/3_1.html" target="_blank" rel="noopener">3D · Сауна №3</a>
-            <a class="chip" href="https://cb-nyagan.ru/3d/s4/4_1.html" target="_blank" rel="noopener">3D · Сауна №4</a>
+            <a class="chip" href="3d/s1/1_1.html" target="_blank" rel="noopener">3D · Сауна №1</a>
+            <a class="chip" href="3d/s2/2_1.html" target="_blank" rel="noopener">3D · Сауна №2</a>
+            <a class="chip" href="3d/s3/3_1.html" target="_blank" rel="noopener">3D · Сауна №3</a>
+            <a class="chip" href="3d/s4/4_1.html" target="_blank" rel="noopener">3D · Сауна №4</a>
           </div>
         </div>
       </div>
@@ -366,31 +376,31 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
         <p class="lead">Пройдитесь по каждому залу в объёмной панораме — выбирайте зал, не выходя из дома. Туры открываются с оригинальных панорам комплекса.</p>
       </div>
       <div class="tours">
-        <a class="tour rv" href="https://cb-nyagan.ru/3d/s1/1_1.html" target="_blank" rel="noopener">
+        <a class="tour rv" href="3d/s1/1_1.html" target="_blank" rel="noopener">
           <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
           <div class="tn">Сауна №1</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
         </a>
-        <a class="tour rv" href="https://cb-nyagan.ru/3d/s2/2_1.html" target="_blank" rel="noopener">
+        <a class="tour rv" href="3d/s2/2_1.html" target="_blank" rel="noopener">
           <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
           <div class="tn">Сауна №2</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
         </a>
-        <a class="tour rv" href="https://cb-nyagan.ru/3d/s3/3_1.html" target="_blank" rel="noopener">
+        <a class="tour rv" href="3d/s3/3_1.html" target="_blank" rel="noopener">
           <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
           <div class="tn">Сауна №3</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
         </a>
-        <a class="tour rv" href="https://cb-nyagan.ru/3d/s4/4_1.html" target="_blank" rel="noopener">
+        <a class="tour rv" href="3d/s4/4_1.html" target="_blank" rel="noopener">
           <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
           <div class="tn">Сауна №4</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
         </a>
-        <a class="tour rv" href="https://cb-nyagan.ru/3d/ko1/5_1.html" target="_blank" rel="noopener">
+        <a class="tour rv" href="3d/ko1/5_1.html" target="_blank" rel="noopener">
           <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
           <div class="tn">Стандарт</div><div class="tt">Номер № 2 · № 3</div><div class="go">Смотреть →</div>
         </a>
-        <a class="tour rv" href="https://cb-nyagan.ru/3d/ko2/6_1.html" target="_blank" rel="noopener">
+        <a class="tour rv" href="3d/ko2/6_1.html" target="_blank" rel="noopener">
           <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
           <div class="tn">Люкс</div><div class="tt">Номер № 4</div><div class="go">Смотреть →</div>
         </a>
-        <a class="tour rv" href="https://cb-nyagan.ru/3d/ko3/7_1.html" target="_blank" rel="noopener">
+        <a class="tour rv" href="3d/ko3/7_1.html" target="_blank" rel="noopener">
           <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
           <div class="tn">Полу-люкс</div><div class="tt">Номер № 5</div><div class="go">Смотреть →</div>
         </a>
@@ -492,6 +502,11 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
             <div>Въезд со двора, охраняемая территория · 24/7</div>
             <a href="https://yandex.ru/maps/search/Царские бани Нягань Сибирская 32/12" target="_blank" rel="noopener">Открыть в Яндекс.Картах →</a>
           </div>
+          <div class="inst-card" id="instCard">
+            <div style="flex:1;min-width:200px"><b>Приложение «Царские бани»</b><span class="dsc">Кнопка на экране телефона: цены, залы и 3D-туры всегда под рукой, работает даже без интернета.</span></div>
+            <button class="btn btn-ghost" id="instBtn" type="button">Установить</button>
+            <div class="ios-hint" id="iosHint" hidden>iPhone: в Safari нажми «Поделиться», затем «На экран "Домой"» — приложение установлено.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -562,6 +577,28 @@ document.getElementById('mCopy').onclick=function(){
   if(navigator.clipboard)navigator.clipboard.writeText(t);
   this.textContent='Скопировано ✓';
 };
+// ---------- PWA install ----------
+var dp=null,
+    instTop=document.getElementById('instTop'),
+    instBtn=document.getElementById('instBtn'),
+    instCard=document.getElementById('instCard'),
+    iosHint=document.getElementById('iosHint');
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+window.addEventListener('beforeinstallprompt',function(e){
+  e.preventDefault();dp=e;
+  instTop.hidden=false;
+  instBtn.textContent='Установить';
+});
+instBtn.onclick=function(){
+  if(dp){dp.prompt();dp.userChoice.then(function(r){if(r.outcome==='accepted'){instCard.style.display='none';instTop.hidden=true;}dp=null;});}
+  else if(isIOS){iosHint.hidden=!iosHint.hidden;}
+  else{iosHint.hidden=false;iosHint.textContent='Установка работает в Chrome (Android, компьютер) и в Safari на iPhone — «Поделиться» → «На экран "Домой"».';}
+};
+instTop.onclick=function(){instCard.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){instBtn.click()},700);};
+window.addEventListener('appinstalled',function(){instCard.style.display='none';instTop.hidden=true;});
+if(standalone){instCard.style.display='none';instTop.hidden=true;}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js');});}
 </script>
 </body>
 </html>
