@@ -1,5 +1,5 @@
-/* Царские бани — service worker v2: html всегда свежий, ассеты — из кэша */
-var CACHE = 'cb-v2';
+/* Царские бани — service worker v3: html всегда свежий, ассеты — из кэша */
+var CACHE = 'cb-v3';
 var PRECACHE = [
   './',
   './index.html',
@@ -7,6 +7,9 @@ var PRECACHE = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './img/logo-vip.jpg',
+  './img/hotel-aframe.jpg',
+  './img/billiard-new.jpg',
   './img/slide1.jpg', './img/slide2.jpg', './img/slide3.jpg', './img/slide4.jpg',
   './img/slide5.jpg', './img/slide6.jpg', './img/slide7.jpg', './img/slide8.jpg',
   './img/slide9.jpg',

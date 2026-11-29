@@ -6,7 +6,7 @@
 <title>Царские бани — баня на дровах, сауны и номера отдыха в Нягани</title>
 <meta name="description" content="Банный комплекс «Царские бани» в Нягани: четыре сауны, баня на дровах с беседкой, бассейном и мангалом, номера отдыха и бильярд. Круглосуточно. ул. Сибирская, 32/12.">
 <meta name="robots" content="noindex">
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="%23d6b27a" stroke-width="1.6" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/></svg>'>
+<link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#131009">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -115,7 +115,8 @@ nav a:hover{color:var(--text)} nav a:hover::after{width:100%}
 .big-price{display:flex;align-items:baseline;gap:14px;margin-top:6px}
 .big-price .p{font-family:var(--serif);font-size:42px;color:var(--gold)}
 .big-price .p small{font-size:16px;color:var(--muted);font-family:var(--sans)}
-/* ---------- rooms ---------- */
+.newflag{display:inline-block;background:linear-gradient(135deg,#e8833a,#c9601f);color:#fff;font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 15px;border-radius:999px;margin-bottom:14px}
+/* ---------- hotel ---------- */
 .rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
 .room{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px 28px;position:relative;transition:.3s;display:flex;flex-direction:column}
 .room:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 18px 44px rgba(0,0,0,.35)}
@@ -218,12 +219,13 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
 <header class="topbar">
   <div class="wrap">
     <a class="mark" href="#top">
-      <svg viewBox="0 0 24 24" fill="none"><path stroke="#d6b27a" stroke-width="1.4" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/><circle cx="12" cy="4.6" r="1" fill="#e8833a"/></svg>
+      <img src="img/logo-vip.jpg" alt="Логотип Царские бани" style="width:38px;height:38px;border-radius:9px;object-fit:cover;border:1px solid var(--line)">
       <span><b>Царские бани</b><small>Нягань · круглосуточно</small></span>
     </a>
     <nav id="nav">
       <a href="#halls">Залы</a>
       <a href="#banya">Баня на дровах</a>
+      <a href="#hotel">Домики</a>
       <a href="#rooms">Номера отдыха</a>
       <a href="#tours">3D-туры</a>
       <a href="#prices">Цены</a>
@@ -320,11 +322,39 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
     </div>
   </section>
 
-  <!-- 03 НОМЕРА -->
+  <!-- 03 ГОСТИНИЦА -->
+  <section id="hotel">
+    <div class="wrap">
+      <div class="rv">
+        <span class="newflag">Новинка 2026</span>
+        <span class="num">03</span>
+        <span class="kicker">Гостиничный комплекс</span>
+        <h2>Домики для проживания</h2>
+        <p class="lead">Новая территория: А-фрейм домики с террасами, уличный бассейн и беседка на большую компанию — отдых не на пару часов, а на все выходные.</p>
+      </div>
+      <div class="grid-halls">
+        <div class="photo-frame rv">
+          <img src="img/hotel-aframe.jpg" alt="А-фрейм домики, уличный бассейн и беседка">
+          <span class="tag">Домики · бассейн · беседка</span>
+        </div>
+        <div class="rv">
+          <div class="price-rows">
+            <div class="prow"><span class="n">Домик А-фрейм</span><span class="dots"></span><span class="v">по телефону</span></div>
+            <div class="prow"><span class="n">Уличный бассейн</span><span class="dots"></span><span class="v">по телефону</span></div>
+            <div class="prow"><span class="n">Беседка на компанию</span><span class="dots"></span><span class="v">по телефону</span></div>
+          </div>
+          <p class="note">Территория открылась недавно — тарифы уточняйте у администратора. Заезды на выходные лучше бронировать заранее.</p>
+          <div style="margin-top:22px"><a class="btn btn-ember" href="#book">Узнать тарифы</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 НОМЕРА -->
   <section id="rooms">
     <div class="wrap">
       <div class="rv">
-        <span class="num">03</span>
+        <span class="num">04</span>
         <span class="kicker">Номера отдыха</span>
         <h2>Тишина, душ и свой санузел</h2>
         <p class="lead">Номера для отдыха с душистым паром и глубоким сном: бронируются пакетами часов — чем длиннее, тем дешевле час.</p>
@@ -364,18 +394,21 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
 
   <!-- БИЛЬЯРД -->
   <section class="billiard" style="padding:0">
-    <div class="wrap">
-      <h3 class="rv">Бильярд</h3>
-      <p class="mini rv" style="max-width:420px">Американский пул для гостей комплекса — играется между сеансами или отдельно, в любой час суток.</p>
-      <div class="bprice rv">1000 ₽ <small>/ час</small></div>
+    <div class="wrap" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
+      <img class="rv" src="img/billiard-new.jpg" alt="Новый бильярдный зал в лофт-стиле" style="width:240px;height:150px;object-fit:cover;border-radius:12px;border:1px solid var(--line)">
+      <div>
+        <h3 class="rv">Бильярд <span class="newflag" style="margin:0 0 0 10px;padding:4px 12px;font-size:10px;vertical-align:middle">Новый зал</span></h3>
+        <p class="mini rv" style="max-width:420px">Американский пул для гостей комплекса — новый зал в лофт-стиле, играется между сеансами или отдельно, в любой час суток.</p>
+        <div class="bprice rv">1000 ₽ <small>/ час</small></div>
+      </div>
     </div>
   </section>
 
-  <!-- 04 3D-ТУРЫ -->
+  <!-- 05 3D-ТУРЫ -->
   <section id="tours">
     <div class="wrap">
       <div class="rv">
-        <span class="num">04</span>
+        <span class="num">05</span>
         <span class="kicker">Посмотрите до визита</span>
         <h2>3D-туры по всем залам</h2>
         <p class="lead">Пройдитесь по каждому залу в объёмной панораме — выбирайте зал, не выходя из дома. Туры открываются с оригинальных панорам комплекса.</p>
@@ -421,7 +454,7 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
   <section id="prices" class="banya">
     <div class="wrap">
       <div class="rv">
-        <span class="num">05</span>
+        <span class="num">06</span>
         <span class="kicker">Прейскурант</span>
         <h2>Все цены — сразу и честно</h2>
         <p class="lead">Как есть, без «звоните и узнавайте». Доплата за гостя — только если компания больше указанной.</p>
@@ -464,7 +497,7 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
   <section id="book" class="book">
     <div class="wrap">
       <div class="rv">
-        <span class="num">06</span>
+        <span class="num">07</span>
         <span class="kicker">Бронирование</span>
         <h2>Забронировать зал</h2>
         <p class="lead">Оставьте заявку — администратор перезвонит и подтвердит время. Или позвоните сами: мы на связи круглосуточно.</p>
@@ -487,6 +520,7 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
                 <option>Номер Полу-люкс — от 1300 ₽</option>
                 <option>Номер Люкс — от 1600 ₽</option>
                 <option>Бильярд — 1000 ₽/час</option>
+                <option>Домик / гостиница — тарифы по телефону</option>
               </select>
             </div>
             <div class="fld"><label>Гостей</label><input id="fPpl" type="number" min="1" max="20" value="4"></div>
@@ -521,7 +555,7 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
 <footer>
   <div class="wrap">
     <div class="mark">
-      <svg viewBox="0 0 24 24" fill="none" width="30" height="30"><path stroke="#d6b27a" stroke-width="1.4" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/><circle cx="12" cy="4.6" r="1" fill="#e8833a"/></svg>
+      <img src="img/logo-vip.jpg" alt="Царские бани" style="width:32px;height:32px;border-radius:8px;object-fit:cover;border:1px solid var(--line)">
       <span><b>Царские бани</b><small>Банный комплекс</small></span>
     </div>
     <div class="col"><b>Контакты</b>8 992 353-51-63 · 8 908 887-55-11<br>8 (34672) 9-99-26 · 52728@bk.ru</div>
