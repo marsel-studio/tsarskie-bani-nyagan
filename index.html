@@ -523,26 +523,36 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
             <div class="fld"><label>Ваше имя</label><input id="fName" required placeholder="Как к вам обращаться"></div>
             <div class="fld"><label>Телефон</label><input id="fPhone" required type="tel" placeholder="+7 ___ ___-__-__"></div>
           </div>
-          <div class="f2">
-            <div class="fld"><label>Зал или номер</label>
-              <select id="fObj">
-                <option value="Сауна №1">Сауна №1 — 1800 ₽/час</option>
-                <option value="Сауна №2">Сауна №2 — 1800 ₽/час</option>
-                <option value="Сауна №3">Сауна №3 — 1800 ₽/час</option>
-                <option value="Сауна №4">Сауна №4 — 1800 ₽/час</option>
-                <option value="Баня на дровах">Баня на дровах — 2200 ₽/час, мин. 2 ч</option>
-                <option value="Номер Стандарт">Номер Стандарт — от 1100 ₽</option>
-                <option value="Номер Полу-люкс">Номер Полу-люкс — от 1300 ₽</option>
-                <option value="Номер Люкс">Номер Люкс — от 1600 ₽</option>
-                <option value="Бильярд">Бильярд — 1000 ₽/час</option>
-                <option value="Домик А-фрейм">Домик А-фрейм — 9000 ₽ / 5000 ₽</option>
-              </select>
-            </div>
-            <div class="fld"><label>Гостей</label><input id="fPpl" type="number" min="1" max="20" value="4"></div>
+          <div class="fld"><label>Зал или номер</label>
+            <select id="fObj">
+              <option value="Сауна №1">Сауна №1 — 1800 ₽/час</option>
+              <option value="Сауна №2">Сауна №2 — 1800 ₽/час</option>
+              <option value="Сауна №3">Сауна №3 — 1800 ₽/час</option>
+              <option value="Сауна №4">Сауна №4 — 1800 ₽/час</option>
+              <option value="Баня на дровах">Баня на дровах — 2200 ₽/час, мин. 2 ч</option>
+              <option value="Номер Стандарт">Номер Стандарт — от 1100 ₽</option>
+              <option value="Номер Полу-люкс">Номер Полу-люкс — от 1300 ₽</option>
+              <option value="Номер Люкс">Номер Люкс — от 1600 ₽</option>
+              <option value="Бильярд">Бильярд — 1000 ₽/час</option>
+              <option value="Домик А-фрейм">Домик А-фрейм — 9000 ₽ / 5000 ₽</option>
+            </select>
           </div>
           <div class="f2">
             <div class="fld"><label>Дата</label><input id="fDate" type="date" required></div>
             <div class="fld"><label>Время</label><input id="fTime" type="time" required></div>
+          </div>
+          <div class="f2">
+            <div class="fld"><label>Длительность аренды</label>
+              <select id="fDur">
+                <option value="1">1 час</option>
+                <option value="2">2 часа</option>
+                <option value="3">3 часа</option>
+                <option value="4">4 часа</option>
+                <option value="5">5 часов</option>
+                <option value="6">6 часов</option>
+              </select>
+            </div>
+            <div class="fld"><label>Гостей</label><input id="fPpl" type="number" min="1" max="20" value="4"></div>
           </div>
           <button class="btn btn-ember" type="submit" style="width:100%;justify-content:center;margin-top:6px">Отправить заявку</button>
           <p id="bkErr" hidden style="color:#e88a86;font-size:13.5px;margin-top:12px;text-align:center;line-height:1.5"></p>
@@ -616,6 +626,7 @@ function slotFor(t){
   while(SLOTS.indexOf(s)<0){sh-=2;if(sh<0)return '10:00';s=('0'+(sh%24)).slice(-2)+':00'}
   return s;
 }
+function slotsFor(slot,h){var i=SLOTS.indexOf(slot),out=[];for(var j=0;j<h;j++)out.push(SLOTS[(i+j)%SLOTS.length]);return out}
 function fmtD(d){var p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
 f.onsubmit=function(ev){
   ev.preventDefault();
@@ -623,26 +634,39 @@ f.onsubmit=function(ev){
   var objFull=oSel.options[oSel.selectedIndex].text,obj=oSel.value;
   var date=document.getElementById('fDate').value,time=document.getElementById('fTime').value;
   var name=document.getElementById('fName').value,phone=document.getElementById('fPhone').value;
-  var slot=slotFor(time),k='cb_busy:'+obj+':'+date+':'+slot;
-  var err=document.getElementById('bkErr');
-  if(localStorage.getItem(k)){
-    err.innerHTML='К сожалению, <b>'+esc(obj)+'</b> на '+fmtD(date)+' уже занято'+(slot!==time?' (ближайший свободный интервал '+slot+')':'')+'.<br>Позвоните нам — подберём ближайшее свободное время.';
+  var isHouse=obj==='Домик А-фрейм';
+  var hours=isHouse?SLOTS.length:(parseInt(document.getElementById('fDur').value,10)||1);
+  var slot=slotFor(time);
+  var sl=isHouse?SLOTS.slice():slotsFor(slot,hours);
+  var ks=sl.map(function(s){return 'cb_busy:'+obj+':'+date+':'+s});
+  var err=document.getElementById('bkErr'),busyIdx=-1;
+  for(var i=0;i<ks.length;i++){if(localStorage.getItem(ks[i])){busyIdx=i;break}}
+  if(busyIdx>=0){
+    err.innerHTML='К сожалению, <b>'+esc(obj)+'</b> на '+fmtD(date)+' уже занято'+(busyIdx>0?' с '+sl[busyIdx]:'')+(hours>1&&!isHouse?' ('+hours+' ч от '+slot+')':'')+'.<br>Позвоните нам — подберём ближайшее свободное время.';
     err.hidden=false;
     return;
   }
   err.hidden=true;
-  var t='Бронь: '+objFull+'\n'+date+' в '+time+
+  var t='Бронь: '+objFull+'\n'+date+' в '+time+(isHouse?'\nАренда: по тарифу (сутки / короткий заезд)':'\nДлительность: '+hours+' ч')+
     '\nГостей: '+document.getElementById('fPpl').value+'\n'+name+', тел. '+phone;
   document.getElementById('mMsg').textContent=t;
-  // lead + занятие слота → админка (демо: same-origin localStorage)
+  // lead + занятие слотов → админка (демо: same-origin localStorage)
   try{
     var leads=JSON.parse(localStorage.getItem('cb_leads')||'[]');
     leads.unshift({ts:new Date().toLocaleString('ru-RU'),name:name,phone:phone,obj:obj,
-      date:date,time:time,slot:slot,ppl:document.getElementById('fPpl').value,status:'новая'});
+      date:date,time:time,slot:slot,slots:sl,hours:isHouse?0:hours,ppl:document.getElementById('fPpl').value,status:'новая'});
     localStorage.setItem('cb_leads',JSON.stringify(leads.slice(0,50)));
-    localStorage.setItem(k,JSON.stringify({src:'site',name:name,phone:phone,time:time}));
+    ks.forEach(function(k2){localStorage.setItem(k2,JSON.stringify({src:'site',name:name,phone:phone,time:time}))});
   }catch(e){}
   modal.classList.add('open');
+};
+// баня — минимум 2 часа; домик — не почасовая аренда
+var fObjEl=document.getElementById('fObj'),fDurEl=document.getElementById('fDur');
+fObjEl.onchange=function(){
+  var v=fObjEl.value,one=fDurEl.querySelector('option[value="1"]');
+  fDurEl.disabled=(v==='Домик А-фрейм');
+  one.disabled=(v==='Баня на дровах');
+  if(v==='Баня на дровах'&&fDurEl.value==='1')fDurEl.value='2';
 };
 function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
 document.getElementById('mClose').onclick=function(){modal.classList.remove('open')};

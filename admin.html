@@ -297,24 +297,25 @@ function renderLeads(){
   box.innerHTML='';
   L.forEach(function(l,i){
     var r=document.createElement('div');r.className='lead-row';
-    var slotInfo='',slotKey=null;
+    var slotInfo='',keys=null;
     if(l.obj&&l.date&&l.time){
-      if(!l.slot)l.slot=slotFor(l.time);
-      slotKey='cb_busy:'+l.obj+':'+l.date+':'+l.slot;
-      var bk=slotKey?LS(slotKey):null;
-      if(bk)slotInfo='<span style="color:var(--ember);font-size:11.5px;border:1px solid rgba(232,131,58,.4);border-radius:999px;padding:2px 10px">время занято ✓ '+esc(l.slot)+'</span>';
-      else slotInfo='<button class="ghost" style="padding:5px 14px;font-size:12px" data-i="'+i+'">Занять время '+esc(l.slot)+'</button>';
+      if(!l.slots||!l.slots.length){var s0=l.slot||slotFor(l.time);l.slots=[s0]}
+      keys=l.slots.map(function(s){return 'cb_busy:'+l.obj+':'+l.date+':'+s});
+      var allBusy=keys.every(function(k){return LS(k)});
+      var durLbl=l.slots.length>1?(' · '+l.slots.length+' ч'):'';
+      if(allBusy)slotInfo='<span style="color:var(--ember);font-size:11.5px;border:1px solid rgba(232,131,58,.4);border-radius:999px;padding:2px 10px">время занято ✓ '+esc(l.slots[0])+durLbl+'</span>';
+      else slotInfo='<button class="ghost" style="padding:5px 14px;font-size:12px" data-i="'+i+'">Занять '+esc(l.slots[0])+durLbl+'</button>';
     }
     r.innerHTML='<div class="who"><b>'+esc(l.name)+'</b><small>'+esc(l.phone)+'</small></div>'+
       '<div class="obj">'+esc(l.obj)+'</div>'+
-      '<div class="when">'+esc(fmtDT(l.date,l.time))+' · '+esc(l.ppl)+' чел.<br><small style="font-size:11px">подана: '+esc(l.ts)+'</small></div>'+
+      '<div class="when">'+esc(fmtDT(l.date,l.time))+(l.hours?' · '+esc(l.hours)+' ч':'')+' · '+esc(l.ppl)+' чел.<br><small style="font-size:11px">подана: '+esc(l.ts)+'</small></div>'+
       slotInfo+
       '<button class="st-pill st-'+['new','ok','no'][ST.indexOf(l.status)]+'">'+esc(l.status)+'</button>'+
       '<button class="del" title="Удалить">✕</button>';
     var jb=r.querySelector('[data-i]');
     if(jb)jb.onclick=function(){
-      SV(slotKey,{src:'site',name:l.name,phone:l.phone,time:l.time});
-      l.slot=l.slot||slotFor(l.time);SV('cb_leads',L);
+      keys.forEach(function(k){SV(k,{src:'site',name:l.name,phone:l.phone,time:l.time})});
+      SV('cb_leads',L);
       if(document.getElementById('p2').classList.contains('on'))buildGrid();
       renderLeads();
     };
@@ -322,10 +323,7 @@ function renderLeads(){
       l.status=ST[(ST.indexOf(l.status)+1)%3];SV('cb_leads',L);renderLeads();
     };
     r.querySelector('.del').onclick=function(){
-      if(l.slot&&l.date&&l.obj){
-        var sk='cb_busy:'+l.obj+':'+l.date+':'+l.slot,v=LS(sk);
-        if(v&&typeof v==='object'&&v.src==='site')localStorage.removeItem(sk);
-      }
+      if(keys)keys.forEach(function(k){var v=LS(k);if(v&&typeof v==='object'&&v.src==='site')localStorage.removeItem(k)});
       L.splice(i,1);SV('cb_leads',L);renderLeads();
     };
     box.appendChild(r);
