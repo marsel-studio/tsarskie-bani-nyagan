@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Царские бани — панель управления (демо)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="%23d6b27a" stroke-width="1.6" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#131009; --bg2:#1a150c; --card:#211a0f; --line:rgba(214,178,122,.16); --line2:rgba(214,178,122,.32);
+  --gold:#d6b27a; --gold-dim:#a8895c; --ember:#e8833a; --text:#efe7d6; --muted:#9d9078;
+  --serif:'Prata',serif; --sans:'Golos Text',system-ui,sans-serif;
+  --free:#69c26b; --busy:#d9534f;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background:radial-gradient(900px 400px at 90% -5%,rgba(232,131,58,.07),transparent 60%),radial-gradient(700px 380px at 5% 10%,rgba(214,178,122,.05),transparent 60%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative}
+button{font-family:var(--sans)}
+/* ---------- login ---------- */
+#login{min-height:100vh;display:grid;place-items:center;position:relative;z-index:1}
+.lbox{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:44px 40px;width:380px;max-width:92vw;text-align:center}
+.lbox .crown{margin:0 auto 14px}
+.lbox h1{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:4px}
+.lbox .st{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:28px}
+.lbox input{width:100%;background:rgba(214,178,122,.05);border:1px solid var(--line);border-radius:8px;color:var(--text);font:15px var(--sans);padding:13px 16px;outline:none;text-align:center;letter-spacing:.2em}
+.lbox input:focus{border-color:var(--gold)}
+.lbtn{width:100%;margin-top:16px;background:linear-gradient(135deg,#e8833a,#c9601f);color:#fff;border:0;border-radius:999px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;transition:.25s}
+.lbtn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(232,131,58,.35)}
+.lerr{color:#e0766f;font-size:13px;margin-top:12px;min-height:18px}
+.hint{margin-top:20px;font-size:12px;color:var(--muted);border-top:1px dashed var(--line2);padding-top:14px}
+.hint b{color:var(--gold);font-weight:600}
+/* ---------- panel ---------- */
+#panel{display:none}
+header.top{position:sticky;top:0;z-index:20;background:rgba(19,16,9,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:16px;height:66px}
+.mark{display:flex;align-items:center;gap:11px}
+.mark b{font-family:var(--serif);font-weight:400;font-size:17px}
+.mark small{display:block;font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-dim)}
+.badge{border:1px dashed var(--line2);border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim);margin-left:6px}
+.tabs{display:flex;gap:6px;margin:26px 0 8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:9px 20px;font-size:13.5px;cursor:pointer;transition:.25s}
+.tab:hover{color:var(--text);border-color:var(--line2)}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#161006;font-weight:600}
+.pane{display:none;padding:26px 0 70px}
+.pane.on{display:block}
+h2.ph{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}
+.ps{color:var(--muted);font-size:13.5px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+.note b{color:var(--gold-dim)}
+/* --- заявки --- */
+.lead-row{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:12px;background:var(--bg2);flex-wrap:wrap}
+.lead-row .who b{font-family:var(--serif);font-weight:400;font-size:16px}
+.lead-row .who small{display:block;color:var(--muted);font-size:12.5px}
+.lead-row .obj{font-size:13px;color:var(--gold-dim)}
+.lead-row .when{font-size:13px;color:var(--muted);margin-left:auto;text-align:right}
+.st-pill{border-radius:999px;padding:4px 12px;font-size:11.5px;letter-spacing:.06em;border:1px solid transparent;cursor:pointer}
+.st-new{background:rgba(232,131,58,.14);color:var(--ember);border-color:rgba(232,131,58,.4)}
+.st-ok{background:rgba(105,194,107,.12);color:var(--free);border-color:rgba(105,194,107,.35)}
+.st-no{background:rgba(217,83,79,.1);color:#e0766f;border-color:rgba(217,83,79,.3)}
+.del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px;padding:4px}
+.del:hover{color:#e0766f}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+/* --- занятость --- */
+.selrow{display:flex;gap:14px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.selrow select{background:rgba(214,178,122,.05);border:1px solid var(--line);border-radius:8px;color:var(--text);font:14px var(--sans);padding:10px 14px;outline:none}
+.selrow select option{background:#211a0f}
+.weeknav{display:flex;gap:8px;align-items:center}
+.weeknav button{background:none;border:1px solid var(--line);color:var(--gold);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+.weeknav button:hover{border-color:var(--gold)}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+table.slots{width:100%;border-collapse:collapse}
+table.slots th,table.slots td{border:1px solid var(--line);padding:0;text-align:center}
+table.slots th{font-size:11.5px;font-weight:500;color:var(--gold-dim);padding:8px 6px;letter-spacing:.04em}
+td.cell{height:44px;cursor:pointer;transition:.15s;background:var(--bg2)}
+td.cell:hover{outline:1px solid var(--gold)}
+td.cell.free{background:var(--bg2)}
+td.cell.busy{background:linear-gradient(135deg,rgba(217,83,79,.32),rgba(217,83,79,.18));position:relative}
+td.cell.busy::after{content:"✕";color:#e88a86;font-size:15px}
+td.cell .h{font-size:11px;color:var(--muted)}
+th.day.today{color:var(--ember)}
+/* --- формы --- */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.fld label{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dim);margin:14px 0 6px}
+.fld input[type=text],.fld input[type=number],.fld textarea{width:100%;background:rgba(214,178,122,.05);border:1px solid var(--line);border-radius:8px;color:var(--text);font:14px var(--sans);padding:11px 14px;outline:none}
+.fld input:focus,.fld textarea:focus{border-color:var(--gold)}
+.fld textarea{resize:vertical;min-height:70px}
+.switch{display:flex;align-items:center;gap:12px;margin-top:16px;cursor:pointer;user-select:none}
+.switch .tr{width:44px;height:24px;border-radius:999px;background:rgba(214,178,122,.12);border:1px solid var(--line);position:relative;transition:.25s}
+.switch .tr::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--muted);transition:.25s}
+.switch.on .tr{background:rgba(105,194,107,.25);border-color:rgba(105,194,107,.5)}
+.switch.on .tr::after{left:22px;background:var(--free)}
+.switch span{font-size:13.5px}
+.save{background:linear-gradient(135deg,#e8833a,#c9601f);color:#fff;border:0;border-radius:999px;padding:11px 26px;font-size:14px;font-weight:600;cursor:pointer;margin-top:20px;transition:.25s}
+.save:hover{transform:translateY(-1px)}
+.saved-msg{color:var(--free);font-size:13px;margin-left:14px;opacity:0;transition:.4s}
+.saved-msg.show{opacity:1}
+.danger{margin-top:34px;border-top:1px dashed var(--line2);padding-top:20px;display:flex;gap:12px;flex-wrap:wrap}
+.ghost{background:none;border:1px solid var(--line2);color:var(--gold);border-radius:999px;padding:9px 20px;font-size:13px;cursor:pointer}
+.ghost:hover{background:rgba(214,178,122,.08)}
+.ghost.red{color:#e0766f;border-color:rgba(217,83,79,.4)}
+footer.ft{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:var(--muted);text-align:center}
+@media(max-width:680px){
+  .fgrid{grid-template-columns:1fr}
+  .lead-row .when{margin-left:0;text-align:left;width:100%}
+  .slots-scroll{overflow-x:auto}
+  table.slots{min-width:640px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <div class="lbox">
+    <svg class="crown" width="52" height="52" viewBox="0 0 24 24" fill="none">
+      <path stroke="#d6b27a" stroke-width="1.3" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/>
+      <circle cx="12" cy="4.6" r="1" fill="#e8833a"/>
+    </svg>
+    <h1>Царские бани</h1>
+    <div class="st">панель управления</div>
+    <input type="password" id="pwd" placeholder="Пароль" autocomplete="off">
+    <button class="lbtn" id="go">Войти</button>
+    <div class="lerr" id="lerr"></div>
+    <div class="hint">Демо-версия. Пароль для просмотра: <b>bani2026</b><br>В боевом варианте — у каждого администратора свой доступ.</div>
+  </div>
+</div>
+
+<!-- PANEL -->
+<div id="panel">
+  <header class="top">
+    <div class="wrap">
+      <div class="mark">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path stroke="#d6b27a" stroke-width="1.4" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/><circle cx="12" cy="4.6" r="1" fill="#e8833a"/></svg>
+        <span><b>Царские бани</b><small>управление</small></span>
+      </div>
+      <span class="badge">демо</span>
+      <div style="margin-left:auto;display:flex;gap:12px">
+        <a class="ghost" href="index.html" target="_blank">Витрина ↗</a>
+        <button class="ghost" id="out">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab on" data-p="p1">Заявки</button>
+      <button class="tab" data-p="p2">Занятость</button>
+      <button class="tab" data-p="p3">Спецпредложение</button>
+      <button class="tab" data-p="p4">Цены</button>
+      <button class="tab" data-p="p5">Настройки</button>
+    </div>
+
+    <!-- ЗАЯВКИ -->
+    <div class="pane on" id="p1">
+      <h2 class="ph">Заявки с сайта</h2>
+      <p class="ps">Всё, что гости отправляют через форму на витрине, попадает сюда. Клик по статусу меняет его: новая → подтверждена → отказ.</p>
+      <div class="card" id="leadsBox"></div>
+      <p class="note">В демо заявки хранятся локально в браузере. В боевом подключении — уведомление в Telegram администратора и история в базе.</p>
+    </div>
+
+    <!-- ЗАНЯТОСТЬ -->
+    <div class="pane" id="p2">
+      <h2 class="ph">Занятость залов</h2>
+      <p class="ps">Отмечайте занятые часы — сетка на неделю вперёд. Клик по клетке переключает «свободно / занято».</p>
+      <div class="card">
+        <div class="selrow">
+          <select id="objSel">
+            <option>Сауна №1</option><option>Сауна №2</option><option>Сауна №3</option><option>Сауна №4</option>
+            <option>Баня на дровах</option><option>Номер Стандарт (№2–3)</option><option>Номер Полу-люкс</option><option>Номер Люкс</option>
+          </select>
+          <div class="weeknav">
+            <button id="wPrev">←</button>
+            <span id="wLabel" style="font-size:13.5px;color:var(--muted)"></span>
+            <button id="wNext">→</button>
+          </div>
+        </div>
+        <div class="legend"><span><i style="background:var(--bg2);border:1px solid var(--line)"></i>свободно</span><span><i style="background:rgba(217,83,79,.32)"></i>занято</span></div>
+        <div class="slots-scroll"><table class="slots" id="grid"></table></div>
+        <p class="note">Комплекс работает круглосуточно, поэтому сетка включает ночные слоты. При боевом подключении занятость покажется гостям прямо на витрине.</p>
+      </div>
+    </div>
+
+    <!-- СПЕЦПРЕДЛОЖЕНИЕ -->
+    <div class="pane" id="p3">
+      <h2 class="ph">Спецпредложение</h2>
+      <p class="ps">Одна строка — одна акция. Включённая акция сразу появляется оранжевой лентой на витрине.</p>
+      <div class="card">
+        <div class="switch" id="sw"><div class="tr"></div><span>Показывать акцию на сайте</span></div>
+        <div class="fld"><label>Текст акции</label><textarea id="promoT" placeholder="Например: Будни до 16:00 — четвёртый час в сауне в подарок"></textarea></div>
+        <button class="save" id="savePromo">Применить</button><span class="saved-msg" id="okPromo">Готово — откройте витрину</span>
+      </div>
+    </div>
+
+    <!-- ЦЕНЫ -->
+    <div class="pane" id="p4">
+      <h2 class="ph">Цены</h2>
+      <p class="ps">Редактируйте прейскурант. В демо сохранённые значения ждут подключения боевого сайта — на витрине цены обновит разработчик вместе с вами.</p>
+      <div class="card">
+        <div class="fgrid">
+          <div class="fld"><label>Сауны №1–4, час</label><input type="number" id="cSauna" value="1800"></div>
+          <div class="fld"><label>Сауны, гость сверх 5</label><input type="number" id="cSaunaAdd" value="350"></div>
+          <div class="fld"><label>Баня на дровах, час</label><input type="number" id="cBanya" value="2200"></div>
+          <div class="fld"><label>Баня, гость сверх 8</label><input type="number" id="cBanyaAdd" value="300"></div>
+          <div class="fld"><label>Баня, мин. часов</label><input type="number" id="cBanyaMin" value="2"></div>
+          <div class="fld"><label>Бильярд, час</label><input type="number" id="cBill" value="1000"></div>
+          <div class="fld"><label>Стандарт 5 / 10 / 20 ч</label><input type="text" id="cSt" value="1100 / 1600 / 2600"></div>
+          <div class="fld"><label>Полу-люкс 5 / 10 / 20 ч</label><input type="text" id="cPl" value="1300 / 1800 / 2800"></div>
+          <div class="fld"><label>Люкс 5 / 10 / 20 ч</label><input type="text" id="cLx" value="1600 / 2400 / 3100"></div>
+          <div class="fld"><label>Номера, доп. час</label><input type="text" id="cRoomAdd" value="300–350"></div>
+        </div>
+        <button class="save" id="savePrices">Сохранить цены</button><span class="saved-msg" id="okPrices">Сохранено</span>
+      </div>
+    </div>
+
+    <!-- НАСТРОЙКИ -->
+    <div class="pane" id="p5">
+      <h2 class="ph">Настройки</h2>
+      <p class="ps">Контакты комплекса, которые показываются на витрине.</p>
+      <div class="card">
+        <div class="fgrid">
+          <div class="fld"><label>Телефон 1</label><input type="text" id="sT1" value="+7 992 353-51-63"></div>
+          <div class="fld"><label>Телефон 2</label><input type="text" id="sT2" value="+7 908 887-55-11"></div>
+          <div class="fld"><label>Телефон 3</label><input type="text" id="sT3" value="8 (34672) 9-99-26"></div>
+          <div class="fld"><label>Email</label><input type="text" id="sMail" value="52728@bk.ru"></div>
+          <div class="fld"><label>Адрес</label><input type="text" id="sAddr" value="Нягань, ул. Сибирская, 32/12"></div>
+          <div class="fld"><label>Режим работы</label><input type="text" id="sHours" value="Круглосуточно, без выходных"></div>
+        </div>
+        <button class="save" id="saveSet">Сохранить настройки</button><span class="saved-msg" id="okSet">Сохранено</span>
+        <div class="danger">
+          <button class="ghost" id="exp">Экспорт данных (JSON)</button>
+          <button class="ghost" id="imp">Импорт данных</button>
+          <button class="ghost red" id="reset">Сбросить демо-данные</button>
+        </div>
+        <p class="note">Экспорт пригодится при переносе на боевой сервер: все заявки, занятость и цены выгружаются одним файлом.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="ft">Царские бани · панель управления · демо-версия без боевого сервера</footer>
+</div>
+
+<script>
+var LS=function(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+var SV=function(k,v){localStorage.setItem(k,JSON.stringify(v))};
+
+/* ---------- auth ---------- */
+function openPanel(){
+  document.getElementById('login').style.display='none';
+  document.getElementById('panel').style.display='block';
+  renderLeads();buildGrid();loadPromo();loadPrices();loadSet();
+}
+document.getElementById('go').onclick=function(){
+  var p=document.getElementById('pwd').value;
+  if(p==='bani2026'){SV('cb_auth',1);openPanel()}
+  else document.getElementById('lerr').textContent='Неверный пароль';
+};
+document.getElementById('pwd').onkeydown=function(e){if(e.key==='Enter')document.getElementById('go').click()};
+document.getElementById('out').onclick=function(){localStorage.removeItem('cb_auth');location.reload()};
+if(LS('cb_auth'))openPanel();
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on')});
+    document.querySelectorAll('.pane').forEach(function(x){x.classList.remove('on')});
+    t.classList.add('on');document.getElementById(t.dataset.p).classList.add('on');
+  };
+});
+
+/* ---------- заявки ---------- */
+var ST=['новая','подтверждена','отказ'];
+function renderLeads(){
+  var L=LS('cb_leads')||[],box=document.getElementById('leadsBox');
+  if(!L.length){box.innerHTML='<div class="empty">Заявок пока нет.<br>Отправьте тестовую через форму на витрине — она появится здесь.</div>';return}
+  box.innerHTML='';
+  L.forEach(function(l,i){
+    var r=document.createElement('div');r.className='lead-row';
+    r.innerHTML='<div class="who"><b>'+esc(l.name)+'</b><small>'+esc(l.phone)+'</small></div>'+
+      '<div class="obj">'+esc(l.obj)+'</div>'+
+      '<div class="when">'+esc(fmtDT(l.date,l.time))+' · '+esc(l.ppl)+' чел.<br><small style="font-size:11px">подана: '+esc(l.ts)+'</small></div>'+
+      '<button class="st-pill st-'+['new','ok','no'][ST.indexOf(l.status)]+'">'+esc(l.status)+'</button>'+
+      '<button class="del" title="Удалить">✕</button>';
+    r.querySelector('.st-pill').onclick=function(){
+      l.status=ST[(ST.indexOf(l.status)+1)%3];SV('cb_leads',L);renderLeads();
+    };
+    r.querySelector('.del').onclick=function(){L.splice(i,1);SV('cb_leads',L);renderLeads()};
+    box.appendChild(r);
+  });
+}
+function fmtDT(d,t){if(!d)return'—';var m=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+  var p=d.split('-');return +p[2]+' '+m[+p[1]-1]+(t?', '+t:'')}
+function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
+
+/* ---------- занятость ---------- */
+var SLOTS=['10:00','12:00','14:00','16:00','18:00','20:00','22:00','00:00','02:00'];
+var wOff=0;
+function weekDays(){
+  var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+wOff*7-d.getDay()+1);
+  var out=[];for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}
+  return out;
+}
+function key(obj,d,slot){return 'cb_busy:'+obj+':'+d.toISOString().slice(0,10)}
+function buildGrid(){
+  var obj=document.getElementById('objSel').value,days=weekDays(),today=new Date();today.setHours(0,0,0,0);
+  var t=document.getElementById('grid');
+  var h='<tr><th style="width:70px"></th>';
+  days.forEach(function(d){
+    var nm=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][(d.getDay()+6)%7];
+    h+='<th class="day'+(d.getTime()===today.getTime()?' today':'')+'">'+nm+'<br><span style="opacity:.6">'+d.getDate()+'.'+('0'+(d.getMonth()+1)).slice(-2)+'</span></th>';
+  });
+  h+='</tr>';
+  SLOTS.forEach(function(s){
+    h+='<tr><th>'+s+'</th>';
+    days.forEach(function(d){
+      var busy=LS(key(obj,d,s));
+      h+='<td class="cell '+(busy?'busy':'free')+'" data-d="'+d.toISOString().slice(0,10)+'" data-s="'+s+'"></td>';
+    });
+    h+='</tr>';
+  });
+  t.innerHTML=h;
+  var lbl=days[0];document.getElementById('wLabel').textContent=lbl.getDate()+'.'+('0'+(lbl.getMonth()+1)).slice(-2)+' — '+days[6].getDate()+'.'+('0'+(days[6].getMonth()+1)).slice(-2);
+  t.querySelectorAll('td.cell').forEach(function(c){
+    c.onclick=function(){
+      var k=key(obj,new Date(c.dataset.d+'T00:00:00'),c.dataset.s);
+      if(LS(k)){localStorage.removeItem(k);c.className='cell free'}else{SV(k,1);c.className='cell busy'}
+    };
+  });
+}
+document.getElementById('objSel').onchange=buildGrid;
+document.getElementById('wPrev').onclick=function(){wOff--;buildGrid()};
+document.getElementById('wNext').onclick=function(){wOff++;buildGrid()};
+
+/* ---------- промо ---------- */
+function loadPromo(){
+  var p=LS('cb_promo')||{active:false,text:''};
+  document.getElementById('promoT').value=p.text||'';
+  document.getElementById('sw').classList.toggle('on',!!p.active);
+}
+document.getElementById('sw').onclick=function(){this.classList.toggle('on')};
+document.getElementById('savePromo').onclick=function(){
+  SV('cb_promo',{active:document.getElementById('sw').classList.contains('on'),text:document.getElementById('promoT').value.trim()});
+  flash('okPromo');
+};
+
+/* ---------- цены ---------- */
+var PK=['cSauna','cSaunaAdd','cBanya','cBanyaAdd','cBanyaMin','cBill','cSt','cPl','cLx','cRoomAdd'];
+function loadPrices(){PK.forEach(function(id){var v=LS('cb_prices:'+id);if(v!==null)document.getElementById(id).value=v})}
+document.getElementById('savePrices').onclick=function(){
+  PK.forEach(function(id){SV('cb_prices:'+id,document.getElementById(id).value)});flash('okPrices');
+};
+
+/* ---------- настройки ---------- */
+var SK=['sT1','sT2','sT3','sMail','sAddr','sHours'];
+function loadSet(){SK.forEach(function(id){var v=LS('cb_set:'+id);if(v!==null)document.getElementById(id).value=v})}
+document.getElementById('saveSet').onclick=function(){
+  SK.forEach(function(id){SV('cb_set:'+id,document.getElementById(id).value)});flash('okSet');
+};
+
+function flash(id){var e=document.getElementById(id);e.classList.add('show');setTimeout(function(){e.classList.remove('show')},2600)}
+
+/* ---------- export / import / reset ---------- */
+document.getElementById('exp').onclick=function(){
+  var dump={};
+  for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('cb_')===0)dump[k]=localStorage.getItem(k)}
+  var b=new Blob([JSON.stringify(dump,null,2)],{type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tsarskie-bani-demo-data.json';a.click();
+};
+document.getElementById('imp').onclick=function(){
+  var i=document.createElement('input');i.type='file';i.accept='.json';
+  i.onchange=function(){var f=i.files[0];if(!f)return;var r=new FileReader();
+    r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){if(k.indexOf('cb_')===0)localStorage.setItem(k,d[k])});alert('Импортировано. Обновляю панели…');openPanel()}catch(e){alert('Не похоже на файл экспорта')}};
+    r.readAsText(f)};
+  i.click();
+};
+document.getElementById('reset').onclick=function(){
+  if(!confirm('Удалить все демо-данные (заявки, занятость, акции)?'))return;
+  var rm=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('cb_')===0&&k!=='cb_auth')rm.push(k)}
+  rm.forEach(function(k){localStorage.removeItem(k)});location.reload();
+};
+</script>
+</body>
+</html>

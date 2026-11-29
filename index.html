@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Царские бани — баня на дровах, сауны и номера отдыха в Нягани</title>
+<meta name="description" content="Банный комплекс «Царские бани» в Нягани: четыре сауны, баня на дровах с беседкой, бассейном и мангалом, номера отдыха и бильярд. Круглосуточно. ул. Сибирская, 32/12.">
+<meta name="robots" content="noindex">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="none" stroke="%23d6b27a" stroke-width="1.6" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#131009; --bg2:#1a150c; --card:#211a0f; --card2:#26200f;
+  --line:rgba(214,178,122,.16); --line2:rgba(214,178,122,.32);
+  --gold:#d6b27a; --gold-dim:#a8895c; --ember:#e8833a;
+  --text:#efe7d6; --muted:#9d9078;
+  --serif:'Prata',serif; --sans:'Golos Text',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background:
+    radial-gradient(1200px 500px at 85% -5%, rgba(232,131,58,.07), transparent 60%),
+    radial-gradient(900px 420px at 8% 12%, rgba(214,178,122,.05), transparent 60%)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+section{padding:96px 0;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-dim)}
+.kicker::before{content:"";width:36px;height:1px;background:var(--line2)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.18}
+h2{font-size:clamp(30px,4vw,44px);margin:18px 0 14px}
+.num{font-family:var(--serif);font-style:italic;color:var(--gold-dim);font-size:15px;letter-spacing:.1em}
+.lead{color:var(--muted);max-width:640px}
+.crown-divider{display:flex;justify-content:center;padding:6px 0 0}
+.crown-divider svg{width:84px;height:auto;opacity:.5}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(19,16,9,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:26px;height:72px}
+.mark{display:flex;align-items:center;gap:12px}
+.mark svg{width:34px;height:34px;flex:none}
+.mark b{font-family:var(--serif);font-weight:400;font-size:18px;letter-spacing:.04em;white-space:nowrap}
+.mark small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-dim);font-weight:400}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{font-size:14px;color:var(--muted);position:relative;padding:4px 0;transition:color .25s}
+nav a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--ember);transition:width .3s}
+nav a:hover{color:var(--text)} nav a:hover::after{width:100%}
+.call{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line2);border-radius:999px;padding:9px 18px;font-size:13.5px;color:var(--gold);transition:.25s;white-space:nowrap}
+.call:hover{background:var(--gold);color:#161006;border-color:var(--gold)}
+.call .dot{width:7px;height:7px;border-radius:50%;background:#69c26b;box-shadow:0 0 0 0 rgba(105,194,107,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(105,194,107,0)}100%{box-shadow:0 0 0 0 rgba(105,194,107,0)}}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line2);border-radius:10px;color:var(--gold);font-size:19px;padding:6px 12px;cursor:pointer}
+/* ---------- promo ribbon ---------- */
+.promo{display:none;background:linear-gradient(90deg,rgba(232,131,58,.16),rgba(232,131,58,.05));border-bottom:1px solid rgba(232,131,58,.25);padding:10px 0;font-size:14px}
+.promo b{color:var(--ember);font-weight:600}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:-4%;background:url('img/slide1.jpg') center/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+.hero .shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(19,16,9,.35) 0%,rgba(19,16,9,.25) 40%,rgba(19,16,9,.94) 88%),
+  radial-gradient(900px 400px at 20% 100%, rgba(232,131,58,.14), transparent 65%)}
+.hero .inner{position:relative;z-index:2;padding-bottom:64px;width:100%}
+.hero .kicker{color:#e9d9b8}
+.hero h1{font-size:clamp(46px,7.4vw,92px);letter-spacing:.01em;margin:16px 0 6px;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero .sub{max-width:560px;color:#d8cdb6;font-size:17px;margin-bottom:30px}
+.hero .sub em{font-style:normal;color:var(--gold)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.02em;transition:.25s;cursor:pointer;border:0}
+.btn-ember{background:linear-gradient(135deg,#e8833a,#c9601f);color:#fff;box-shadow:0 8px 30px rgba(232,131,58,.3)}
+.btn-ember:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(232,131,58,.42)}
+.btn-ghost{border:1px solid var(--line2);color:var(--gold)}
+.btn-ghost:hover{background:rgba(214,178,122,.1)}
+.hero-facts{margin-top:52px;border-top:1px solid rgba(214,178,122,.22);padding-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hero-facts div{font-size:13.5px;color:#c9bfa9;display:flex;gap:10px;align-items:baseline}
+.hero-facts b{font-family:var(--serif);font-weight:400;color:var(--gold);font-size:16px;white-space:nowrap}
+/* ---------- halls ---------- */
+.grid-halls{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;margin-top:46px}
+.photo-frame{position:relative}
+.photo-frame img{border-radius:6px;width:100%;height:520px;object-fit:cover;filter:saturate(.92) contrast(1.02)}
+.photo-frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(214,178,122,.35);border-radius:2px;pointer-events:none}
+.photo-frame .tag{position:absolute;left:26px;bottom:26px;background:rgba(19,16,9,.78);backdrop-filter:blur(6px);border:1px solid var(--line);padding:10px 18px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.price-rows{margin:26px 0 30px}
+.prow{display:flex;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.prow .n{font-family:var(--serif);font-size:18px;color:var(--text);white-space:nowrap}
+.prow .dots{flex:1;border-bottom:1px dotted rgba(214,178,122,.35);margin:0 16px;transform:translateY(-4px)}
+.prow .v{font-family:var(--serif);font-size:19px;color:var(--gold);white-space:nowrap}
+.prow .v small{font-family:var(--sans);font-size:12.5px;color:var(--muted)}
+.mini{font-size:13px;color:var(--muted)}
+.tour-chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;color:var(--gold-dim);transition:.25s}
+.chip:hover{border-color:var(--ember);color:var(--ember)}
+/* ---------- banya ---------- */
+.banya{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:center;margin-top:46px}
+.split .photo-frame img{height:460px}
+.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.photo-strip img{height:110px;width:100%;object-fit:cover;border-radius:4px;opacity:.85;transition:.3s}
+.photo-strip img:hover{opacity:1;transform:translateY(-2px)}
+.incl{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.incl span{border:1px solid var(--line);background:rgba(214,178,122,.05);border-radius:10px;padding:9px 15px;font-size:13.5px;color:var(--text)}
+.incl span::before{content:"✓";color:var(--ember);margin-right:8px;font-weight:600}
+.big-price{display:flex;align-items:baseline;gap:14px;margin-top:6px}
+.big-price .p{font-family:var(--serif);font-size:42px;color:var(--gold)}
+.big-price .p small{font-size:16px;color:var(--muted);font-family:var(--sans)}
+/* ---------- rooms ---------- */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px 28px;position:relative;transition:.3s;display:flex;flex-direction:column}
+.room:hover{transform:translateY(-4px);border-color:var(--line2);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.room .rn{font-family:var(--serif);font-size:21px;margin-bottom:4px}
+.room .rs{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:20px}
+.room .pk{border-top:1px solid var(--line);margin-top:auto;padding-top:6px}
+.room .pk .prow{padding:10px 0}
+.room .pk .prow:last-child{border-bottom:0}
+.room .flag{position:absolute;top:-11px;right:22px;background:linear-gradient(135deg,#e8833a,#c9601f);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:5px 13px;border-radius:999px}
+.room .note{font-size:12.5px;color:var(--muted);margin-top:12px}
+/* ---------- billiard ---------- */
+.billiard{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.billiard .wrap{display:flex;align-items:center;gap:34px;flex-wrap:wrap;padding-top:44px;padding-bottom:44px}
+.billiard h3{font-size:26px}
+.billiard .bprice{font-family:var(--serif);font-size:34px;color:var(--gold);margin-left:auto}
+.billiard .bprice small{font-family:var(--sans);font-size:13px;color:var(--muted)}
+/* ---------- tours ---------- */
+.tours{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+.tour{border:1px solid var(--line);border-radius:8px;padding:20px 20px 16px;background:var(--card);transition:.3s;position:relative;overflow:hidden}
+.tour:hover{border-color:var(--ember);transform:translateY(-3px)}
+.tour .tn{font-family:var(--serif);font-size:17px}
+.tour .tt{font-size:12px;color:var(--muted);margin-top:4px}
+.tour .go{margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ember)}
+.tour .cube{position:absolute;right:14px;top:14px;opacity:.4}
+/* ---------- all prices ---------- */
+.all-prices{display:grid;grid-template-columns:1fr 1fr;gap:26px 46px;margin-top:46px}
+.pg{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:26px 28px}
+.pg h3{font-size:19px;margin-bottom:8px}
+.pg .gs{font-size:12.5px;color:var(--muted);margin-bottom:12px}
+.pg .prow{padding:11px 0}
+.fn{font-size:13px;color:var(--muted);margin-top:26px;max-width:760px}
+.fn b{color:var(--gold-dim);font-weight:600}
+/* ---------- booking ---------- */
+.book{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--line)}
+.book-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:54px;margin-top:46px}
+form .fld{margin-bottom:16px}
+form label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:7px}
+form input,form select{width:100%;background:rgba(214,178,122,.05);border:1px solid var(--line);border-radius:8px;color:var(--text);font:15px var(--sans);padding:13px 16px;outline:none;transition:.25s}
+form input:focus,form select:focus{border-color:var(--gold);background:rgba(214,178,122,.09)}
+form select option{background:#211a0f}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.phones .pc{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin-bottom:14px;transition:.25s;background:var(--card)}
+.phones .pc:hover{border-color:var(--line2)}
+.phones .pc b{font-family:var(--serif);font-size:19px;font-weight:400;letter-spacing:.02em}
+.phones .pc small{display:block;font-size:12.5px;color:var(--muted)}
+.phones .pc .ic{width:40px;height:40px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;color:var(--gold);flex:none}
+.addr{margin-top:22px;border-left:2px solid var(--ember);padding:4px 0 4px 18px}
+.addr b{font-family:var(--serif);font-weight:400;font-size:17px}
+.addr div{font-size:13.5px;color:var(--muted);margin-top:4px}
+.addr a{color:var(--ember);font-size:13.5px;border-bottom:1px dotted rgba(232,131,58,.5)}
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;background:rgba(10,8,4,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal.open{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--line2);border-radius:12px;max-width:440px;width:100%;padding:34px;position:relative}
+.modal h3{font-size:23px;margin-bottom:10px}
+.modal .msg{background:rgba(214,178,122,.06);border:1px dashed var(--line2);border-radius:8px;padding:14px 16px;font-size:13.5px;color:var(--muted);margin:16px 0 22px}
+.modal .x{position:absolute;top:14px;right:18px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:44px 0 40px;font-size:13.5px;color:var(--muted)}
+footer .wrap{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .mark{opacity:.9}
+footer .col b{display:block;color:var(--text);font-weight:600;margin-bottom:6px}
+footer .demo{margin-left:auto;text-align:right}
+footer .demo span{display:inline-block;border:1px dashed var(--line2);border-radius:999px;padding:5px 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-dim)}
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .grid-halls,.split,.book-grid{grid-template-columns:1fr;gap:36px}
+  .rooms{grid-template-columns:1fr 1fr}
+  .tours{grid-template-columns:1fr 1fr}
+  .all-prices{grid-template-columns:1fr}
+  .photo-frame img{height:380px}
+}
+@media(max-width:680px){
+  .wrap{padding:0 18px}
+  section{padding:64px 0}
+  nav{display:none;position:fixed;top:72px;left:0;right:0;background:#17130a;flex-direction:column;gap:0;padding:10px 0;border-bottom:1px solid var(--line);z-index:49}
+  nav.open{display:flex}
+  nav a{padding:14px 26px;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .topbar .call{display:none}
+  .rooms{grid-template-columns:1fr}
+  .hero{min-height:78vh}
+  .hero-facts{grid-template-columns:1fr;gap:10px}
+  .photo-strip img{height:80px}
+  .billiard .bprice{margin-left:0}
+  footer .demo{margin-left:0;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top">
+      <svg viewBox="0 0 24 24" fill="none"><path stroke="#d6b27a" stroke-width="1.4" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/><circle cx="12" cy="4.6" r="1" fill="#e8833a"/></svg>
+      <span><b>Царские бани</b><small>Нягань · круглосуточно</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#halls">Залы</a>
+      <a href="#banya">Баня на дровах</a>
+      <a href="#rooms">Номера отдыха</a>
+      <a href="#tours">3D-туры</a>
+      <a href="#prices">Цены</a>
+      <a href="#book">Контакты</a>
+    </nav>
+    <a class="call" href="tel:+79923535163"><span class="dot"></span>8 992 353-51-63</a>
+    <button class="burger" id="burger" aria-label="Меню">☰</button>
+  </div>
+</header>
+
+<div class="promo" id="promo"><div class="wrap" id="promoText"></div></div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0">
+    <div class="bg"></div><div class="shade"></div>
+    <div class="inner">
+      <div class="wrap">
+        <span class="kicker">Банный комплекс · Сибирская 32/12</span>
+        <h1>Царские бани</h1>
+        <p class="sub">Сауны, настоящая баня на дровах с <em>беседкой, уличным бассейном и мангалом</em>, номера отдыха и бильярд. Работаем круглосуточно — без праздников и выходных.</p>
+        <div class="btns">
+          <a class="btn btn-ember" href="#book">Забронировать</a>
+          <a class="btn btn-ghost" href="#halls">Смотреть залы</a>
+        </div>
+        <div class="hero-facts">
+          <div><b>24 / 7</b> круглосуточно, каждый день</div>
+          <div><b>до 5–8</b> гостей в зале — детям до 12 бесплатно</div>
+          <div><b>3D-туры</b> по каждому залу перед визитом</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 ЗАЛЫ -->
+  <section id="halls">
+    <div class="wrap">
+      <div class="rv">
+        <span class="num">01</span>
+        <span class="kicker">Сауны</span>
+        <h2>Четыре отдельных зала</h2>
+        <p class="lead">Каждый зал — своя парная, купель и комната отдыха. Бронируется целиком только для вашей компании: никаких посторонних рядом.</p>
+      </div>
+      <div class="grid-halls">
+        <div class="photo-frame rv"><img src="img/slide5.jpg" alt="Сауна №1 — парная из кедра"><span class="tag">Сауна №1 · парная</span></div>
+        <div class="rv">
+          <div class="price-rows">
+            <div class="prow"><span class="n">Сауна №1</span><span class="dots"></span><span class="v">1800 ₽ <small>/ час</small></span></div>
+            <div class="prow"><span class="n">Сауна №2</span><span class="dots"></span><span class="v">1800 ₽ <small>/ час</small></span></div>
+            <div class="prow"><span class="n">Сауна №3</span><span class="dots"></span><span class="v">1800 ₽ <small>/ час</small></span></div>
+            <div class="prow"><span class="n">Сауна №4</span><span class="dots"></span><span class="v">1800 ₽ <small>/ час</small></span></div>
+          </div>
+          <p class="mini">До 5 гостей включено, каждый следующий — <b style="color:var(--gold)">+350 ₽</b>. Дети до 12 лет — бесплатно. Часы с 22:00 бронируйте заранее: разбирают на выходные.</p>
+          <div class="tour-chips" style="margin-top:22px">
+            <a class="chip" href="https://cb-nyagan.ru/3d/s1/1_1.html" target="_blank" rel="noopener">3D · Сауна №1</a>
+            <a class="chip" href="https://cb-nyagan.ru/3d/s2/2_1.html" target="_blank" rel="noopener">3D · Сауна №2</a>
+            <a class="chip" href="https://cb-nyagan.ru/3d/s3/3_1.html" target="_blank" rel="noopener">3D · Сауна №3</a>
+            <a class="chip" href="https://cb-nyagan.ru/3d/s4/4_1.html" target="_blank" rel="noopener">3D · Сауна №4</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 БАНЯ -->
+  <section id="banya" class="banya">
+    <div class="wrap">
+      <div class="rv">
+        <span class="num">02</span>
+        <span class="kicker">Большая компания</span>
+        <h2>Баня на дровах — с участком</h2>
+        <p class="lead">Отдельный сруб со своей территорией: топим настоящими дровами. В стоимость входит всё, что нужно для праздника — от беседки до банных комплектов.</p>
+      </div>
+      <div class="split">
+        <div class="rv">
+          <div class="photo-frame"><img src="img/slide4.jpg" alt="Баня на дровах — зал со сруба"><span class="tag">Баня · комната отдыха</span></div>
+          <div class="photo-strip rv">
+            <img src="img/slide6.jpg" alt="Беседка с телевизором">
+            <img src="img/slide8.jpg" alt="Мангал во дворе">
+            <img src="img/slide9.jpg" alt="Уличный бассейн и территория">
+          </div>
+        </div>
+        <div class="rv">
+          <div class="incl">
+            <span>Беседка с ТВ</span><span>Уличный бассейн</span><span>Мангал</span><span>Посуда</span><span>Банный комплект</span>
+          </div>
+          <div class="big-price"><span class="p">2200 ₽ <small>/ час</small></span></div>
+          <p class="mini" style="margin:10px 0 26px">До 8 гостей включено, далее +300 ₽ за человека. <b style="color:var(--gold)">Минимальное бронирование — 2 часа.</b> Идеально для дней рождения и бань-«по-крупному»: до 10–12 человек с беседкой.</p>
+          <a class="btn btn-ember" href="#book">Забронировать баню</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 НОМЕРА -->
+  <section id="rooms">
+    <div class="wrap">
+      <div class="rv">
+        <span class="num">03</span>
+        <span class="kicker">Номера отдыха</span>
+        <h2>Тишина, душ и свой санузел</h2>
+        <p class="lead">Номера для отдыха с душистым паром и глубоким сном: бронируются пакетами часов — чем длиннее, тем дешевле час.</p>
+      </div>
+      <div class="rooms">
+        <div class="room rv">
+          <div class="rn">Стандарт</div><div class="rs">№ 2 · № 3</div>
+          <div class="pk">
+            <div class="prow"><span class="n">5 часов</span><span class="dots"></span><span class="v">1100 ₽</span></div>
+            <div class="prow"><span class="n">10 часов</span><span class="dots"></span><span class="v">1600 ₽</span></div>
+            <div class="prow"><span class="n">20 часов</span><span class="dots"></span><span class="v">2600 ₽</span></div>
+          </div>
+          <p class="note">Дополнительный час — 300 ₽. Спокойный вариант для двоих.</p>
+        </div>
+        <div class="room rv">
+          <div class="rn">Полу-люкс</div><div class="rs">№ 5</div>
+          <div class="pk">
+            <div class="prow"><span class="n">5 часов</span><span class="dots"></span><span class="v">1300 ₽</span></div>
+            <div class="prow"><span class="n">10 часов</span><span class="dots"></span><span class="v">1800 ₽</span></div>
+            <div class="prow"><span class="n">20 часов</span><span class="dots"></span><span class="v">2800 ₽</span></div>
+          </div>
+          <p class="note">Дополнительный час — 350 ₽. Просторнее стандартного.</p>
+        </div>
+        <div class="room rv">
+          <span class="flag">Топ выбора</span>
+          <div class="rn">Люкс</div><div class="rs">№ 4</div>
+          <div class="pk">
+            <div class="prow"><span class="n">5 часов</span><span class="dots"></span><span class="v">1600 ₽</span></div>
+            <div class="prow"><span class="n">10 часов</span><span class="dots"></span><span class="v">2400 ₽</span></div>
+            <div class="prow"><span class="n">20 часов</span><span class="dots"></span><span class="v">3100 ₽</span></div>
+          </div>
+          <p class="note">Дополнительный час — 350 ₽. Самый тихий и просторный номер.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- БИЛЬЯРД -->
+  <section class="billiard" style="padding:0">
+    <div class="wrap">
+      <h3 class="rv">Бильярд</h3>
+      <p class="mini rv" style="max-width:420px">Американский пул для гостей комплекса — играется между сеансами или отдельно, в любой час суток.</p>
+      <div class="bprice rv">1000 ₽ <small>/ час</small></div>
+    </div>
+  </section>
+
+  <!-- 04 3D-ТУРЫ -->
+  <section id="tours">
+    <div class="wrap">
+      <div class="rv">
+        <span class="num">04</span>
+        <span class="kicker">Посмотрите до визита</span>
+        <h2>3D-туры по всем залам</h2>
+        <p class="lead">Пройдитесь по каждому залу в объёмной панораме — выбирайте зал, не выходя из дома. Туры открываются с оригинальных панорам комплекса.</p>
+      </div>
+      <div class="tours">
+        <a class="tour rv" href="https://cb-nyagan.ru/3d/s1/1_1.html" target="_blank" rel="noopener">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          <div class="tn">Сауна №1</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
+        </a>
+        <a class="tour rv" href="https://cb-nyagan.ru/3d/s2/2_1.html" target="_blank" rel="noopener">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          <div class="tn">Сауна №2</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
+        </a>
+        <a class="tour rv" href="https://cb-nyagan.ru/3d/s3/3_1.html" target="_blank" rel="noopener">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          <div class="tn">Сауна №3</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
+        </a>
+        <a class="tour rv" href="https://cb-nyagan.ru/3d/s4/4_1.html" target="_blank" rel="noopener">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          <div class="tn">Сауна №4</div><div class="tt">Панорама парной</div><div class="go">Смотреть →</div>
+        </a>
+        <a class="tour rv" href="https://cb-nyagan.ru/3d/ko1/5_1.html" target="_blank" rel="noopener">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          <div class="tn">Стандарт</div><div class="tt">Номер № 2 · № 3</div><div class="go">Смотреть →</div>
+        </a>
+        <a class="tour rv" href="https://cb-nyagan.ru/3d/ko2/6_1.html" target="_blank" rel="noopener">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          <div class="tn">Люкс</div><div class="tt">Номер № 4</div><div class="go">Смотреть →</div>
+        </a>
+        <a class="tour rv" href="https://cb-nyagan.ru/3d/ko3/7_1.html" target="_blank" rel="noopener">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d6b27a" stroke-width="1.4"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9L12 2zM12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg>
+          <div class="tn">Полу-люкс</div><div class="tt">Номер № 5</div><div class="go">Смотреть →</div>
+        </a>
+        <a class="tour rv" href="#book" style="border-style:dashed">
+          <svg class="cube" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8833a" stroke-width="1.4"><path d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/></svg>
+          <div class="tn" style="color:var(--gold)">Выбрали зал?</div><div class="tt">Забронируйте по телефону</div><div class="go">К контактам →</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 ЦЕНЫ -->
+  <section id="prices" class="banya">
+    <div class="wrap">
+      <div class="rv">
+        <span class="num">05</span>
+        <span class="kicker">Прейскурант</span>
+        <h2>Все цены — сразу и честно</h2>
+        <p class="lead">Как есть, без «звоните и узнавайте». Доплата за гостя — только если компания больше указанной.</p>
+      </div>
+      <div class="all-prices">
+        <div class="pg rv">
+          <h3>Сауны № 1–4</h3>
+          <div class="gs">круглосуточно · до 5 гостей включено</div>
+          <div class="prow"><span class="n">Час аренды зала</span><span class="dots"></span><span class="v">1800 ₽</span></div>
+          <div class="prow"><span class="n">Гость сверх 5</span><span class="dots"></span><span class="v">+350 ₽</span></div>
+          <div class="prow"><span class="n">Дети до 12 лет</span><span class="dots"></span><span class="v">бесплатно</span></div>
+        </div>
+        <div class="pg rv">
+          <h3>Баня на дровах</h3>
+          <div class="gs">минимум 2 часа · беседка, бассейн, мангал включены</div>
+          <div class="prow"><span class="n">Час аренды</span><span class="dots"></span><span class="v">2200 ₽</span></div>
+          <div class="prow"><span class="n">Гость сверх 8</span><span class="dots"></span><span class="v">+300 ₽</span></div>
+          <div class="prow"><span class="n">Минимальная бронь</span><span class="dots"></span><span class="v">2 часа</span></div>
+        </div>
+        <div class="pg rv">
+          <h3>Номера отдыха</h3>
+          <div class="gs">пакеты часов · доп. час по тарифу номера</div>
+          <div class="prow"><span class="n">Стандарт 5 / 10 / 20 ч</span><span class="dots"></span><span class="v">1100 / 1600 / 2600 ₽</span></div>
+          <div class="prow"><span class="n">Полу-люкс 5 / 10 / 20 ч</span><span class="dots"></span><span class="v">1300 / 1800 / 2800 ₽</span></div>
+          <div class="prow"><span class="n">Люкс 5 / 10 / 20 ч</span><span class="dots"></span><span class="v">1600 / 2400 / 3100 ₽</span></div>
+          <div class="prow"><span class="n">Доп. час</span><span class="dots"></span><span class="v">300–350 ₽</span></div>
+        </div>
+        <div class="pg rv">
+          <h3>Бильярд</h3>
+          <div class="gs">американский пул · для гостей комплекса и отдельно</div>
+          <div class="prow"><span class="n">Час игры</span><span class="dots"></span><span class="v">1000 ₽</span></div>
+          <div class="prow"><span class="n">Ночные часы</span><span class="dots"></span><span class="v">по брони</span></div>
+        </div>
+      </div>
+      <p class="fn"><b>Важно знать:</b> вход по паспорту — оформление по договору. Гости до 18 лет — только вместе с родителями. Мы держим зал ровно на оговорённое время, поэтому просим предупреждать о продлении заранее.</p>
+    </div>
+  </section>
+
+  <!-- 06 КОНТАКТЫ / БРОНЬ -->
+  <section id="book" class="book">
+    <div class="wrap">
+      <div class="rv">
+        <span class="num">06</span>
+        <span class="kicker">Бронирование</span>
+        <h2>Забронировать зал</h2>
+        <p class="lead">Оставьте заявку — администратор перезвонит и подтвердит время. Или позвоните сами: мы на связи круглосуточно.</p>
+      </div>
+      <div class="book-grid">
+        <form id="bk" class="rv">
+          <div class="f2">
+            <div class="fld"><label>Ваше имя</label><input id="fName" required placeholder="Как к вам обращаться"></div>
+            <div class="fld"><label>Телефон</label><input id="fPhone" required type="tel" placeholder="+7 ___ ___-__-__"></div>
+          </div>
+          <div class="f2">
+            <div class="fld"><label>Зал или номер</label>
+              <select id="fObj">
+                <option>Сауна №1 — 1800 ₽/час</option>
+                <option>Сауна №2 — 1800 ₽/час</option>
+                <option>Сауна №3 — 1800 ₽/час</option>
+                <option>Сауна №4 — 1800 ₽/час</option>
+                <option>Баня на дровах — 2200 ₽/час, мин. 2 ч</option>
+                <option>Номер Стандарт — от 1100 ₽</option>
+                <option>Номер Полу-люкс — от 1300 ₽</option>
+                <option>Номер Люкс — от 1600 ₽</option>
+                <option>Бильярд — 1000 ₽/час</option>
+              </select>
+            </div>
+            <div class="fld"><label>Гостей</label><input id="fPpl" type="number" min="1" max="20" value="4"></div>
+          </div>
+          <div class="f2">
+            <div class="fld"><label>Дата</label><input id="fDate" type="date" required></div>
+            <div class="fld"><label>Время</label><input id="fTime" type="time" required></div>
+          </div>
+          <button class="btn btn-ember" type="submit" style="width:100%;justify-content:center;margin-top:6px">Отправить заявку</button>
+          <p class="mini" style="margin-top:12px;text-align:center">Заявка формирует готовое сообщение — отправите его администратору в один клик.</p>
+        </form>
+        <div class="phones rv">
+          <a class="pc" href="tel:+79923535163"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h5l2 5-3 2c1 3 3 5 6 6l2-3 5 2v5c-9 1-18-8-17-17z"/></svg></span><span><b>8 992 353-51-63</b><small>основной · звонки и WhatsApp</small></span></a>
+          <a class="pc" href="tel:+79088875511"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h5l2 5-3 2c1 3 3 5 6 6l2-3 5 2v5c-9 1-18-8-17-17z"/></svg></span><span><b>8 908 887-55-11</b><small>дополнительный</small></span></a>
+          <a class="pc" href="tel:+73467299926"><span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h5l2 5-3 2c1 3 3 5 6 6l2-3 5 2v5c-9 1-18-8-17-17z"/></svg></span><span><b>8 (34672) 9-99-26</b><small>стационарный</small></span></a>
+          <div class="addr">
+            <b>Нягань, ул. Сибирская, 32/12</b>
+            <div>Въезд со двора, охраняемая территория · 24/7</div>
+            <a href="https://yandex.ru/maps/search/Царские бани Нягань Сибирская 32/12" target="_blank" rel="noopener">Открыть в Яндекс.Картах →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" width="30" height="30"><path stroke="#d6b27a" stroke-width="1.4" stroke-linejoin="round" d="M3 9l4 3 3-6 3 5 3-5 3 6 4-3-2 10H5L3 9z"/><circle cx="12" cy="4.6" r="1" fill="#e8833a"/></svg>
+      <span><b>Царские бани</b><small>Банный комплекс</small></span>
+    </div>
+    <div class="col"><b>Контакты</b>8 992 353-51-63 · 8 908 887-55-11<br>8 (34672) 9-99-26 · 52728@bk.ru</div>
+    <div class="col"><b>Адрес</b>Нягань, ул. Сибирская, 32/12<br>Круглосуточно, без выходных</div>
+    <div class="demo"><span>Демо-версия нового сайта</span><div style="margin-top:10px">© Царские бани, Нягань</div></div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="box">
+    <button class="x" id="mClose" aria-label="Закрыть">×</button>
+    <h3>Заявка готова</h3>
+    <p class="mini">Скопируйте текст и отправьте администратору — или просто позвоните, это быстрее всего.</p>
+    <div class="msg" id="mMsg"></div>
+    <div class="btns">
+      <a class="btn btn-ember" href="tel:+79923535163">Позвонить</a>
+      <button class="btn btn-ghost" id="mCopy" type="button">Скопировать текст</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// menu
+var burger=document.getElementById('burger'),nav=document.getElementById('nav');
+burger.onclick=function(){nav.classList.toggle('open')};
+nav.onclick=function(){nav.classList.remove('open')};
+// reveal
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+// promo from admin panel (same origin, localStorage)
+try{
+  var p=JSON.parse(localStorage.getItem('cb_promo')||'null');
+  if(p&&p.active&&p.text){document.getElementById('promo').style.display='block';document.getElementById('promoText').innerHTML='<b>Акция ·</b> '+p.text}
+}catch(e){}
+// booking form
+var f=document.getElementById('bk'),modal=document.getElementById('modal');
+f.onsubmit=function(ev){
+  ev.preventDefault();
+  var t='Бронь: '+document.getElementById('fObj').value+'\n'+document.getElementById('fDate').value+' в '+document.getElementById('fTime').value+
+    '\nГостей: '+document.getElementById('fPpl').value+'\n'+document.getElementById('fName').value+', тел. '+document.getElementById('fPhone').value;
+  document.getElementById('mMsg').textContent=t;
+  // lead → админка (демо: same-origin localStorage)
+  try{
+    var leads=JSON.parse(localStorage.getItem('cb_leads')||'[]');
+    leads.unshift({ts:new Date().toLocaleString('ru-RU'),name:document.getElementById('fName').value,
+      phone:document.getElementById('fPhone').value,obj:document.getElementById('fObj').value,
+      date:document.getElementById('fDate').value,time:document.getElementById('fTime').value,
+      ppl:document.getElementById('fPpl').value,status:'новая'});
+    localStorage.setItem('cb_leads',JSON.stringify(leads.slice(0,50)));
+  }catch(e){}
+  modal.classList.add('open');
+};
+document.getElementById('mClose').onclick=function(){modal.classList.remove('open')};
+modal.onclick=function(e){if(e.target===modal)modal.classList.remove('open')};
+document.getElementById('mCopy').onclick=function(){
+  var t=document.getElementById('mMsg').textContent;
+  if(navigator.clipboard)navigator.clipboard.writeText(t);
+  this.textContent='Скопировано ✓';
+};
+</script>
+</body>
+</html>
