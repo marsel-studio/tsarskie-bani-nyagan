@@ -1,5 +1,5 @@
-/* Царские бани — service worker v3: html всегда свежий, ассеты — из кэша */
-var CACHE = 'cb-v3';
+/* Царские бани — service worker v4: html всегда свежий, ассеты — из кэша */
+var CACHE = 'cb-v4';
 var PRECACHE = [
   './',
   './index.html',
