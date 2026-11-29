@@ -8,7 +8,7 @@ var PRECACHE = [
   './icon-192.png',
   './icon-512.png',
   './img/logo-vip.jpg',
-  './img/hotel-aframe.jpg',
+  './img/hotel-facade.jpg',
   './img/billiard-new.jpg',
   './img/slide1.jpg', './img/slide2.jpg', './img/slide3.jpg', './img/slide4.jpg',
   './img/slide5.jpg', './img/slide6.jpg', './img/slide7.jpg', './img/slide8.jpg',
