@@ -526,16 +526,16 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
           <div class="f2">
             <div class="fld"><label>Зал или номер</label>
               <select id="fObj">
-                <option>Сауна №1 — 1800 ₽/час</option>
-                <option>Сауна №2 — 1800 ₽/час</option>
-                <option>Сауна №3 — 1800 ₽/час</option>
-                <option>Сауна №4 — 1800 ₽/час</option>
-                <option>Баня на дровах — 2200 ₽/час, мин. 2 ч</option>
-                <option>Номер Стандарт — от 1100 ₽</option>
-                <option>Номер Полу-люкс — от 1300 ₽</option>
-                <option>Номер Люкс — от 1600 ₽</option>
-                <option>Бильярд — 1000 ₽/час</option>
-                <option>Домик А-фрейм — 9000 ₽ / 5000 ₽</option>
+                <option value="Сауна №1">Сауна №1 — 1800 ₽/час</option>
+                <option value="Сауна №2">Сауна №2 — 1800 ₽/час</option>
+                <option value="Сауна №3">Сауна №3 — 1800 ₽/час</option>
+                <option value="Сауна №4">Сауна №4 — 1800 ₽/час</option>
+                <option value="Баня на дровах">Баня на дровах — 2200 ₽/час, мин. 2 ч</option>
+                <option value="Номер Стандарт">Номер Стандарт — от 1100 ₽</option>
+                <option value="Номер Полу-люкс">Номер Полу-люкс — от 1300 ₽</option>
+                <option value="Номер Люкс">Номер Люкс — от 1600 ₽</option>
+                <option value="Бильярд">Бильярд — 1000 ₽/час</option>
+                <option value="Домик А-фрейм">Домик А-фрейм — 9000 ₽ / 5000 ₽</option>
               </select>
             </div>
             <div class="fld"><label>Гостей</label><input id="fPpl" type="number" min="1" max="20" value="4"></div>
@@ -545,6 +545,7 @@ footer .demo span{display:inline-block;border:1px dashed var(--line2);border-rad
             <div class="fld"><label>Время</label><input id="fTime" type="time" required></div>
           </div>
           <button class="btn btn-ember" type="submit" style="width:100%;justify-content:center;margin-top:6px">Отправить заявку</button>
+          <p id="bkErr" hidden style="color:#e88a86;font-size:13.5px;margin-top:12px;text-align:center;line-height:1.5"></p>
           <p class="mini" style="margin-top:12px;text-align:center">Заявка формирует готовое сообщение — отправите его администратору в один клик.</p>
         </form>
         <div class="phones rv">
@@ -606,24 +607,44 @@ try{
   var p=JSON.parse(localStorage.getItem('cb_promo')||'null');
   if(p&&p.active&&p.text){document.getElementById('promo').style.display='block';document.getElementById('promoText').innerHTML='<b>Акция ·</b> '+p.text}
 }catch(e){}
-// booking form
+// booking form — занятость синхронизирована с админкой (cb_busy)
 var f=document.getElementById('bk'),modal=document.getElementById('modal');
+var SLOTS=['10:00','12:00','14:00','16:00','18:00','20:00','22:00','00:00','02:00'];
+function slotFor(t){
+  var h=parseInt(t.split(':')[0],10),sh=h-(h%2);
+  var s=('0'+(sh%24)).slice(-2)+':00';
+  while(SLOTS.indexOf(s)<0){sh-=2;if(sh<0)return '10:00';s=('0'+(sh%24)).slice(-2)+':00'}
+  return s;
+}
+function fmtD(d){var p=d.split('-');return p[2]+'.'+p[1]+'.'+p[0]}
 f.onsubmit=function(ev){
   ev.preventDefault();
-  var t='Бронь: '+document.getElementById('fObj').value+'\n'+document.getElementById('fDate').value+' в '+document.getElementById('fTime').value+
-    '\nГостей: '+document.getElementById('fPpl').value+'\n'+document.getElementById('fName').value+', тел. '+document.getElementById('fPhone').value;
+  var oSel=document.getElementById('fObj');
+  var objFull=oSel.options[oSel.selectedIndex].text,obj=oSel.value;
+  var date=document.getElementById('fDate').value,time=document.getElementById('fTime').value;
+  var name=document.getElementById('fName').value,phone=document.getElementById('fPhone').value;
+  var slot=slotFor(time),k='cb_busy:'+obj+':'+date+':'+slot;
+  var err=document.getElementById('bkErr');
+  if(localStorage.getItem(k)){
+    err.innerHTML='К сожалению, <b>'+esc(obj)+'</b> на '+fmtD(date)+' уже занято'+(slot!==time?' (ближайший свободный интервал '+slot+')':'')+'.<br>Позвоните нам — подберём ближайшее свободное время.';
+    err.hidden=false;
+    return;
+  }
+  err.hidden=true;
+  var t='Бронь: '+objFull+'\n'+date+' в '+time+
+    '\nГостей: '+document.getElementById('fPpl').value+'\n'+name+', тел. '+phone;
   document.getElementById('mMsg').textContent=t;
-  // lead → админка (демо: same-origin localStorage)
+  // lead + занятие слота → админка (демо: same-origin localStorage)
   try{
     var leads=JSON.parse(localStorage.getItem('cb_leads')||'[]');
-    leads.unshift({ts:new Date().toLocaleString('ru-RU'),name:document.getElementById('fName').value,
-      phone:document.getElementById('fPhone').value,obj:document.getElementById('fObj').value,
-      date:document.getElementById('fDate').value,time:document.getElementById('fTime').value,
-      ppl:document.getElementById('fPpl').value,status:'новая'});
+    leads.unshift({ts:new Date().toLocaleString('ru-RU'),name:name,phone:phone,obj:obj,
+      date:date,time:time,slot:slot,ppl:document.getElementById('fPpl').value,status:'новая'});
     localStorage.setItem('cb_leads',JSON.stringify(leads.slice(0,50)));
+    localStorage.setItem(k,JSON.stringify({src:'site',name:name,phone:phone,time:time}));
   }catch(e){}
   modal.classList.add('open');
 };
+function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
 document.getElementById('mClose').onclick=function(){modal.classList.remove('open')};
 modal.onclick=function(e){if(e.target===modal)modal.classList.remove('open')};
 document.getElementById('mCopy').onclick=function(){

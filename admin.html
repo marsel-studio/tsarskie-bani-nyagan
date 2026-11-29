@@ -88,6 +88,8 @@ td.cell:hover{outline:1px solid var(--gold)}
 td.cell.free{background:var(--bg2)}
 td.cell.busy{background:linear-gradient(135deg,rgba(217,83,79,.32),rgba(217,83,79,.18));position:relative}
 td.cell.busy::after{content:"✕";color:#e88a86;font-size:15px}
+td.cell.lead{background:linear-gradient(135deg,rgba(232,131,58,.42),rgba(232,131,58,.2));position:relative}
+td.cell.lead::after{content:"☎";color:#ffd9b0;font-size:15px}
 td.cell .h{font-size:11px;color:var(--muted)}
 th.day.today{color:var(--ember)}
 /* --- формы --- */
@@ -165,7 +167,7 @@ footer.ft{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:v
     <!-- ЗАЯВКИ -->
     <div class="pane on" id="p1">
       <h2 class="ph">Заявки с сайта</h2>
-      <p class="ps">Всё, что гости отправляют через форму на витрине, попадает сюда. Клик по статусу меняет его: новая → подтверждена → отказ.</p>
+      <p class="ps">Всё, что гости отправляют через форму на витрине, попадает сюда. Клик по статусу меняет его: новая → подтверждена → отказ. Время выбранной заявки автоматически помечается занятым в разделе «Занятость».</p>
       <div class="card" id="leadsBox"></div>
       <p class="note">В демо заявки хранятся локально в браузере. В боевом подключении — уведомление в Telegram администратора и история в базе.</p>
     </div>
@@ -173,12 +175,13 @@ footer.ft{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:v
     <!-- ЗАНЯТОСТЬ -->
     <div class="pane" id="p2">
       <h2 class="ph">Занятость залов</h2>
-      <p class="ps">Отмечайте занятые часы — сетка на неделю вперёд. Клик по клетке переключает «свободно / занято».</p>
+      <p class="ps">Отмечайте занятые часы — сетка на неделю вперёд. Клик по клетке переключает «свободно / занято». Заявки с сайта занимают время автоматически — они видны оранжевым с телефоном гостя.</p>
       <div class="card">
         <div class="selrow">
           <select id="objSel">
             <option>Сауна №1</option><option>Сауна №2</option><option>Сауна №3</option><option>Сауна №4</option>
-            <option>Баня на дровах</option><option>Номер Стандарт (№2–3)</option><option>Номер Полу-люкс</option><option>Номер Люкс</option>
+            <option>Баня на дровах</option><option>Номер Стандарт</option><option>Номер Полу-люкс</option><option>Номер Люкс</option>
+            <option>Бильярд</option><option>Домик А-фрейм</option>
           </select>
           <div class="weeknav">
             <button id="wPrev">←</button>
@@ -186,7 +189,7 @@ footer.ft{border-top:1px solid var(--line);padding:22px 0;font-size:12px;color:v
             <button id="wNext">→</button>
           </div>
         </div>
-        <div class="legend"><span><i style="background:var(--bg2);border:1px solid var(--line)"></i>свободно</span><span><i style="background:rgba(217,83,79,.32)"></i>занято</span></div>
+        <div class="legend"><span><i style="background:var(--bg2);border:1px solid var(--line)"></i>свободно</span><span><i style="background:rgba(217,83,79,.32)"></i>занято вручную</span><span><i style="background:rgba(232,131,58,.42)"></i>бронь с сайта</span></div>
         <div class="slots-scroll"><table class="slots" id="grid"></table></div>
         <p class="note">Комплекс работает круглосуточно, поэтому сетка включает ночные слоты. При боевом подключении занятость покажется гостям прямо на витрине.</p>
       </div>
@@ -281,21 +284,50 @@ document.querySelectorAll('.tab').forEach(function(t){
 
 /* ---------- заявки ---------- */
 var ST=['новая','подтверждена','отказ'];
+var SLOT_LIST=['10:00','12:00','14:00','16:00','18:00','20:00','22:00','00:00','02:00'];
+function slotFor(t){
+  var h=parseInt(String(t||'').split(':')[0],10),sh=h-(h%2);
+  var s=('0'+(sh%24)).slice(-2)+':00';
+  while(SLOT_LIST.indexOf(s)<0){sh-=2;if(sh<0)return '10:00';s=('0'+(sh%24)).slice(-2)+':00'}
+  return s;
+}
 function renderLeads(){
   var L=LS('cb_leads')||[],box=document.getElementById('leadsBox');
   if(!L.length){box.innerHTML='<div class="empty">Заявок пока нет.<br>Отправьте тестовую через форму на витрине — она появится здесь.</div>';return}
   box.innerHTML='';
   L.forEach(function(l,i){
     var r=document.createElement('div');r.className='lead-row';
+    var slotInfo='',slotKey=null;
+    if(l.obj&&l.date&&l.time){
+      if(!l.slot)l.slot=slotFor(l.time);
+      slotKey='cb_busy:'+l.obj+':'+l.date+':'+l.slot;
+      var bk=slotKey?LS(slotKey):null;
+      if(bk)slotInfo='<span style="color:var(--ember);font-size:11.5px;border:1px solid rgba(232,131,58,.4);border-radius:999px;padding:2px 10px">время занято ✓ '+esc(l.slot)+'</span>';
+      else slotInfo='<button class="ghost" style="padding:5px 14px;font-size:12px" data-i="'+i+'">Занять время '+esc(l.slot)+'</button>';
+    }
     r.innerHTML='<div class="who"><b>'+esc(l.name)+'</b><small>'+esc(l.phone)+'</small></div>'+
       '<div class="obj">'+esc(l.obj)+'</div>'+
       '<div class="when">'+esc(fmtDT(l.date,l.time))+' · '+esc(l.ppl)+' чел.<br><small style="font-size:11px">подана: '+esc(l.ts)+'</small></div>'+
+      slotInfo+
       '<button class="st-pill st-'+['new','ok','no'][ST.indexOf(l.status)]+'">'+esc(l.status)+'</button>'+
       '<button class="del" title="Удалить">✕</button>';
+    var jb=r.querySelector('[data-i]');
+    if(jb)jb.onclick=function(){
+      SV(slotKey,{src:'site',name:l.name,phone:l.phone,time:l.time});
+      l.slot=l.slot||slotFor(l.time);SV('cb_leads',L);
+      if(document.getElementById('p2').classList.contains('on'))buildGrid();
+      renderLeads();
+    };
     r.querySelector('.st-pill').onclick=function(){
       l.status=ST[(ST.indexOf(l.status)+1)%3];SV('cb_leads',L);renderLeads();
     };
-    r.querySelector('.del').onclick=function(){L.splice(i,1);SV('cb_leads',L);renderLeads()};
+    r.querySelector('.del').onclick=function(){
+      if(l.slot&&l.date&&l.obj){
+        var sk='cb_busy:'+l.obj+':'+l.date+':'+l.slot,v=LS(sk);
+        if(v&&typeof v==='object'&&v.src==='site')localStorage.removeItem(sk);
+      }
+      L.splice(i,1);SV('cb_leads',L);renderLeads();
+    };
     box.appendChild(r);
   });
 }
@@ -306,12 +338,13 @@ function esc(s){return String(s||'').replace(/[<>&"]/g,function(c){return{'<':'&
 /* ---------- занятость ---------- */
 var SLOTS=['10:00','12:00','14:00','16:00','18:00','20:00','22:00','00:00','02:00'];
 var wOff=0;
+function iso(d){var p=function(n){return ('0'+n).slice(-2)};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 function weekDays(){
   var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+wOff*7-d.getDay()+1);
   var out=[];for(var i=0;i<7;i++){var x=new Date(d);x.setDate(d.getDate()+i);out.push(x)}
   return out;
 }
-function key(obj,d,slot){return 'cb_busy:'+obj+':'+d.toISOString().slice(0,10)}
+function key(obj,d,slot){return 'cb_busy:'+obj+':'+iso(d)+':'+slot}
 function buildGrid(){
   var obj=document.getElementById('objSel').value,days=weekDays(),today=new Date();today.setHours(0,0,0,0);
   var t=document.getElementById('grid');
@@ -324,8 +357,10 @@ function buildGrid(){
   SLOTS.forEach(function(s){
     h+='<tr><th>'+s+'</th>';
     days.forEach(function(d){
-      var busy=LS(key(obj,d,s));
-      h+='<td class="cell '+(busy?'busy':'free')+'" data-d="'+d.toISOString().slice(0,10)+'" data-s="'+s+'"></td>';
+      var v=LS(key(obj,d,s));
+      var cls='cell '+(v?(typeof v==='object'&&v.src==='site'?'lead':'busy'):'free');
+      var tip=(v&&typeof v==='object'&&v.name)?esc(v.name)+' · '+esc(v.phone||'')+(v.time?' (выбрал '+v.time+')':''):'';
+      h+='<td class="'+cls+'" title="'+tip+'" data-d="'+iso(d)+'" data-s="'+s+'"></td>';
     });
     h+='</tr>';
   });
@@ -334,7 +369,11 @@ function buildGrid(){
   t.querySelectorAll('td.cell').forEach(function(c){
     c.onclick=function(){
       var k=key(obj,new Date(c.dataset.d+'T00:00:00'),c.dataset.s);
-      if(LS(k)){localStorage.removeItem(k);c.className='cell free'}else{SV(k,1);c.className='cell busy'}
+      var v=LS(k);
+      if(v){
+        if(typeof v==='object'&&v.src==='site'&&!confirm('Снять бронь гостя: '+(v.name||'')+' ('+(v.phone||'')+')?'))return;
+        localStorage.removeItem(k);c.className='cell free';c.title='';renderLeads();
+      }else{SV(k,1);c.className='cell busy'}
     };
   });
 }
