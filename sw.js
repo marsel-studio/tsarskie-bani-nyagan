@@ -1,5 +1,5 @@
-/* Царские бани — service worker: офлайн-кэш витрины, админки и туров */
-var CACHE = 'cb-v1';
+/* Царские бани — service worker v2: html всегда свежий, ассеты — из кэша */
+var CACHE = 'cb-v2';
 var PRECACHE = [
   './',
   './index.html',
@@ -15,7 +15,10 @@ var PRECACHE = [
 ];
 
 self.addEventListener('install', function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); }));
+  e.waitUntil(
+    caches.open(CACHE).then(function (c) { return c.addAll(PRECACHE); })
+      .then(function () { return self.skipWaiting(); })
+  );
 });
 
 self.addEventListener('activate', function (e) {
@@ -27,13 +30,30 @@ self.addEventListener('activate', function (e) {
   );
 });
 
-/* stale-while-revalidate: мгновенно из кэша, в фоне обновляем */
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
-  if (url.origin !== location.origin &&
-      !/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return;
+  var isFont = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
+  if (url.origin !== location.origin && !isFont) return;
+
+  /* html — network-first: всегда свежая версия, кэш как офлайн-фолбэк */
+  if (req.mode === 'navigate' || (url.origin === location.origin && /\.html$/.test(url.pathname))) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+        return res;
+      }).catch(function () {
+        return caches.match(req).then(function (hit) {
+          return hit || caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  /* картинки, js, шрифты — мгновенно из кэша + тихое обновление в фоне */
   e.respondWith(
     caches.open(CACHE).then(function (cache) {
       var cached = cache.match(req);
